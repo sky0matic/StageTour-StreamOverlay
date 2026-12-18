@@ -35,6 +35,13 @@ var blank = SongState.ToFiles(null, "{title} - {artist}");
 Check("no song: same files", blank.Count, f.Count);
 Check("no song: all blank", string.Concat(blank.Values), "");
 
+var tags = SongState.VariableTags();
+Check("a tag for every file except custom, plus new line", tags.Count, f.Count);
+Check("new line tag", tags[0], "ModSettings.Variable=\\n|New Line| / ");
+Check("song tag", tags[1], "ModSettings.Variable={title}|Title|Wonderful Night");
+Check("words", tags.Contains("ModSettings.Variable={time_left}|Time Left|2:42"), true);
+Check("player tag", tags.Contains("ModSettings.Variable={player1_accuracy}|Player 1 Accuracy|97.6%"), true);
+
 string dir = Directory.CreateTempSubdirectory("overlay-test").FullName;
 string Read(string name) { try { return File.ReadAllText(Path.Combine(dir, name + ".txt")); } catch (IOException) { return null; } }
 var warnings = new List<string>();

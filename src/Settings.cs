@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using BepInEx.Configuration;
 
 namespace StreamOverlay;
@@ -18,9 +19,11 @@ internal sealed class Settings
             "How long the final values stay after a finished song (seconds). Quitting a song clears them right away.",
             new AcceptableValueRange<int>(0, 120),
             new ConfigurationManagerAttributes { DispName = "Keep Final Values (s)" }, "ModSettings.Step=5"));
+        var tags = new List<object> { new ConfigurationManagerAttributes { DispName = "Custom Text" } };
+        tags.AddRange(SongState.VariableTags());
         CustomFormat = cfg.Bind("General", "CustomFormat", "{title} - {artist}", new ConfigDescription(
             "Text for custom.txt. Use any file's name in braces, such as {title}, {score} or {player1_accuracy}, and \\n for a new line.",
-            null, new ConfigurationManagerAttributes { DispName = "Custom Text" }));
+            null, tags.ToArray()));
         Folder = cfg.Bind("General", "Folder", "", new ConfigDescription(
             "Where to write the files. Empty: BepInEx/StreamOverlay. Under Proton, Linux paths start with Z:, such as Z:/home/you/overlay. Applies at the next launch.",
             null, new ConfigurationManagerAttributes { IsAdvanced = true }));

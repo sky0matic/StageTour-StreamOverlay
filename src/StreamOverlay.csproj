@@ -4,6 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>StageTour.StreamOverlay</AssemblyName>
     <RootNamespace>StreamOverlay</RootNamespace>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
     <Version>0.1.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>

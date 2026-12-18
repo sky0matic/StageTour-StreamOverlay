@@ -58,6 +58,31 @@ public sealed class SongState
         return v;
     }
 
+    /// <summary>
+    /// Tags for in-game settings screens (Mod Settings): each variable of the custom text, with a
+    /// readable name and an example. Plain strings, so nothing is needed if no such mod is installed.
+    /// </summary>
+    public static List<string> VariableTags()
+    {
+        var sample = new SongState { Title = "Wonderful Night", Artist = "The Examples", Album = "First Take", Year = 1998, Time = 83, Length = 245, Score = 123456, Streak = 87, Stars = 4 };
+        string[] names = { "Ann", "Ben", "Cleo", "Dan" }, parts = { "Vocals", "Guitar", "Drums", "Rhythm" };
+        for (int i = 0; i < PlayerSlots; i++)
+            sample.Players.Add(new PlayerState { Name = names[i], Instrument = parts[i], Difficulty = "Expert", Score = 45200 - i * 3100, Streak = 31 + i * 4, Multiplier = 4, Accuracy = 0.976 - i * 0.02 });
+
+        var tags = new List<string> { "ModSettings.Variable=\\n|New Line| / " };
+        foreach (var (key, example) in ToFiles(sample, ""))
+        {
+            if (key == "custom") continue;
+            string name = key.StartsWith("player") ? $"Player {key[6]} {Words(key.Substring(8))}" : Words(key);
+            tags.Add($"ModSettings.Variable={{{key}}}|{name}|{example}");
+        }
+        return tags;
+    }
+
+    /// <summary>"time_left" to "Time Left".</summary>
+    private static string Words(string key) =>
+        CultureInfo.InvariantCulture.TextInfo.ToTitleCase(key.Replace('_', ' '));
+
     /// <summary>Replaces {name} with that file's text and \n with a new line. Unknown names stay as typed.</summary>
     private static string Fill(string format, Dictionary<string, string> values)
     {

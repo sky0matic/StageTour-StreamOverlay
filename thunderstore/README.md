@@ -33,15 +33,15 @@ Players 1 to 4 each have their own files. Every file is blank when there's nothi
 
 ## Settings
 
-`BepInEx/config/community.stagetour.streamoverlay.cfg`, created on first launch:
+**The easy way:** install [Mod Settings](https://thunderstore.io/c/stage-tour/p/sky0matic/ModSettings/) (0.3.0 or later) and change everything in game, from the main menu's **Mods** screen. For the custom text, it lists every value you can insert and shows a preview, so there are no names to remember. It's optional: this mod works the same without it.
+
+**By hand:** edit `BepInEx/config/community.stagetour.streamoverlay.cfg`, created on first launch:
 
 - `Enabled`: turning it off blanks the files
 - `PlayerNames`: off leaves the name files blank, for example when playing online with others
 - `ClearAfterSeconds` (default 15): how long the final values stay after a finished song
 - `CustomFormat` (default `{title} - {artist}`): the text of `custom.txt`. Use any file's name in braces, and `\n` for a new line: `{title} by {artist}\n{score} points`
 - `Folder`: write the files somewhere else (applies at the next launch)
-
-With [Mod Settings](https://thunderstore.io/c/stage-tour/p/sky0matic/ModSettings/) installed (optional), the switches and times are also in the main menu's **Mods** screen. `CustomFormat` and `Folder` are edited in the file.
 
 ## Notes
 

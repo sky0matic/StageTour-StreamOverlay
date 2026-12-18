@@ -2,7 +2,7 @@
 
 A BepInEx mod for **STAGE TOUR** (RedOctane, 2026) that writes the current song, score, streak, stars and each player's numbers to text files, for OBS text sources.
 
-Status: v0.1.0, in development. Not tested in the game yet.
+Status: v0.1.0 ([changelog](thunderstore/CHANGELOG.md)). Works in game (tested on the Windows build through Proton), including editing the custom text from the Mods screen.
 
 ## Built with AI
 
@@ -33,15 +33,15 @@ Players 1 to 4 each have their own files. Every file is blank when there's nothi
 
 ## Settings
 
-`BepInEx/config/community.stagetour.streamoverlay.cfg`, created on first launch:
+**The easy way:** install [Stage Tour Mod Settings](https://github.com/sky0matic/StageTour-ModSettings) (0.3.0 or later) and change everything in game, from the main menu's **Mods** screen. For the custom text, it lists every value you can insert and shows a preview, so there are no names to remember. It's optional: this mod works the same without it.
+
+**By hand:** edit `BepInEx/config/community.stagetour.streamoverlay.cfg`, created on first launch:
 
 - `Enabled`: turning it off blanks the files
 - `PlayerNames`: off leaves the name files blank, for example when playing online with others
 - `ClearAfterSeconds` (default 15): how long the final values stay after a finished song
 - `CustomFormat` (default `{title} - {artist}`): the text of `custom.txt`. Use any file's name in braces, and `\n` for a new line: `{title} by {artist}\n{score} points`
 - `Folder`: write the files somewhere else (applies at the next launch)
-
-With [Stage Tour Mod Settings](https://github.com/sky0matic/StageTour-ModSettings) installed (optional), the switches and times are also in the main menu's **Mods** screen. `CustomFormat` and `Folder` are edited in the file.
 
 ## Layout
 
