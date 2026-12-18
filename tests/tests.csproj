@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks the text output without the game: dotnet run (from this folder) -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup>
+  <ItemGroup><Compile Include="../src/SongState.cs;../src/TextFiles.cs" /></ItemGroup>
+</Project>

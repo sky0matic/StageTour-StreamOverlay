@@ -1,0 +1,9 @@
+{
+  "name": "StreamOverlay",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/sky0matic/StageTour-StreamOverlay",
+  "description": "Writes the current song, score, streak, stars and player stats to text files for OBS text sources, so your stream always shows what you're playing.",
+  "dependencies": [
+    "BepInEx-BepInExPack_IL2CPP-6.0.788"
+  ]
+}
